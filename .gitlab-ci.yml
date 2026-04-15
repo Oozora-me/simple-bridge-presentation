@@ -1,0 +1,28 @@
+# This file is a template, and might need editing before it works on your project.
+# Full project: https://gitlab.com/pages/plain-html
+
+image: node:22
+# image: busybox
+
+build-pages:
+  stage: build
+  script:
+    - echo "[Build]Start"
+    - npm i
+    - npm run build
+    - echo "[Build]Done"
+  artifacts:
+    paths:
+      - dist
+
+pages:
+  stage: deploy
+  script:
+    - echo "[Deploy]The site will be deployed to $CI_PAGES_URL"
+  # artifacts:
+  #   paths:
+  #     - dist
+  pages:
+    publish: dist
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
