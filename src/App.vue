@@ -48,10 +48,20 @@
 
         <span class="toolbar__divider"></span>
 
-        <label class="bg-picker" title="切换桌面背景色">
-          <input type="color" v-model="backgroundColor" />
-          <span>背景</span>
-        </label>
+        <div class="theme-picker" title="切换牌桌风格">
+          <span class="theme-picker__label">风格</span>
+          <button
+            v-for="item in THEMES"
+            :key="item.id"
+            type="button"
+            class="theme-picker__dot"
+            :class="{ 'is-active': theme === item.id }"
+            :style="{ background: item.color }"
+            :title="item.label"
+            :aria-label="item.label"
+            @click="theme = item.id"
+          ></button>
+        </div>
         <button
           type="button"
           class="btn btn--icon"
@@ -174,7 +184,13 @@ const bridge = useBridge()
 provide(BRIDGE_INJECTION_KEY, bridge)
 
 const { isFullscreen, toggle } = useFullscreen(document.documentElement)
-const backgroundColor = useStorage('bridge-presentation-bg', '#f2ede2')
+const THEMES = [
+  { id: 'paper', label: '纸感绿', color: '#13543f' },
+  { id: 'navy', label: '藏蓝', color: '#275882' },
+  { id: 'walnut', label: '胡桃棕', color: '#66442d' },
+  { id: 'slate', label: '石墨灰', color: '#465b54' }
+] as const
+const theme = useStorage('bridge-presentation-theme', 'paper')
 const bidPopoverOpen = ref(false)
 
 /** 牌桌按视口高度连续自适应缩放：保证任何高度下四家手牌与中央牌墩一屏完整呈现，不出现滚动 */
@@ -220,8 +236,8 @@ function toggleFullscreen () {
 }
 
 watch(
-  backgroundColor,
-  (color) => { document.body.style.backgroundColor = color },
+  theme,
+  (value) => { document.documentElement.dataset.theme = value },
   { immediate: true }
 )
 
@@ -369,27 +385,39 @@ onUnmounted(() => {
   color: #7a5413;
 }
 
-.bg-picker {
+.theme-picker {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   height: 32px;
-  padding: 0 10px;
+  padding: 0 9px;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface);
   font-size: 12px;
   color: var(--muted);
-  cursor: pointer;
 
-  input[type='color'] {
-    width: 18px;
-    height: 18px;
+  &__label {
+    margin-right: 2px;
+  }
+
+  &__dot {
+    width: 16px;
+    height: 16px;
     padding: 0;
-    border: none;
-    border-radius: 4px;
-    background: none;
+    border: 2px solid transparent;
+    border-radius: 50%;
     cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.12s ease;
+
+    &:hover {
+      transform: scale(1.12);
+    }
+
+    &.is-active {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px var(--surface) inset;
+    }
   }
 }
 
@@ -443,7 +471,7 @@ onUnmounted(() => {
   padding: 16px 18px;
   border-radius: 12px;
   border: 1px solid rgba(232, 196, 120, 0.36);
-  background: linear-gradient(180deg, rgba(8, 36, 27, 0.86) 0%, rgba(5, 26, 19, 0.92) 100%);
+  background: linear-gradient(180deg, var(--felt-panel-1) 0%, var(--felt-panel-2) 100%);
   box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.6);
   color: #f7f1e0;
   text-align: center;

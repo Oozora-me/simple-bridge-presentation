@@ -1,8 +1,5 @@
 :root {
   /* 参考 hayato「纸感牌桌」配色，去掉复杂交互，只保留干净的底子 */
-  --bg: #f2ede2;
-  --surface: #fcf9f2;
-  --surface-soft: #f6f1e6;
   --border: #ddd4c2;
   --border-soft: #e9e2d2;
   --text: #16201b;
@@ -15,10 +12,6 @@
   --gold-soft: #f1e5cb;
   --suit-red: #c22f2f;
   --suit-black: #1b221e;
-  --card-paper: #fcf8ee;
-  --felt-1: #13543f;
-  --felt-2: #0b3a2b;
-  --felt-3: #072a1f;
   --shadow-sm: 0 1px 2px rgba(43, 33, 12, 0.05);
   --shadow-md: 0 2px 8px rgba(43, 33, 12, 0.1);
   --shadow-lg: 0 8px 24px rgba(43, 33, 12, 0.18);
@@ -35,6 +28,60 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* 固定风格：切换时牌毡、纸面、中央面板整体联动，避免只改到四周缝隙 */
+:root,
+html[data-theme='paper'] {
+  --bg: #f2ede2;
+  --surface: #fcf9f2;
+  --surface-soft: #f6f1e6;
+  --card-paper: #fcf8ee;
+  --card-paper-2: #f7f1e3;
+  --felt-1: #13543f;
+  --felt-2: #0b3a2b;
+  --felt-3: #072a1f;
+  --felt-panel-1: rgba(8, 36, 27, 0.86);
+  --felt-panel-2: rgba(5, 26, 19, 0.92);
+}
+
+html[data-theme='navy'] {
+  --bg: #e6ecf2;
+  --surface: #f7f9fc;
+  --surface-soft: #eaf0f6;
+  --card-paper: #fbfcfe;
+  --card-paper-2: #eef2f7;
+  --felt-1: #275882;
+  --felt-2: #173b5d;
+  --felt-3: #0d2741;
+  --felt-panel-1: rgba(13, 40, 66, 0.88);
+  --felt-panel-2: rgba(8, 26, 45, 0.94);
+}
+
+html[data-theme='walnut'] {
+  --bg: #eee4d5;
+  --surface: #fbf5ea;
+  --surface-soft: #f3e9d8;
+  --card-paper: #fff9ee;
+  --card-paper-2: #f4ead8;
+  --felt-1: #66442d;
+  --felt-2: #462d1d;
+  --felt-3: #2c1b11;
+  --felt-panel-1: rgba(52, 32, 20, 0.88);
+  --felt-panel-2: rgba(34, 20, 12, 0.94);
+}
+
+html[data-theme='slate'] {
+  --bg: #e4e8e6;
+  --surface: #f6f8f7;
+  --surface-soft: #e9edeb;
+  --card-paper: #fbfcfa;
+  --card-paper-2: #eff2ef;
+  --felt-1: #465b54;
+  --felt-2: #303f3a;
+  --felt-3: #1e2a26;
+  --felt-panel-1: rgba(28, 40, 36, 0.88);
+  --felt-panel-2: rgba(18, 27, 24, 0.94);
 }
 
 *,

@@ -179,7 +179,7 @@ function addCard (card: BridgeCardPair) {
   padding: calc(7px * var(--f)) calc(12px * var(--f)) calc(8px * var(--f));
   border: 1px solid rgba(120, 100, 60, 0.2);
   border-radius: 10px;
-  background: linear-gradient(180deg, var(--card-paper) 0%, #f7f1e3 100%);
+  background: linear-gradient(180deg, var(--card-paper) 0%, var(--card-paper-2) 100%);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16), 0 10px 22px -14px rgba(0, 0, 0, 0.5);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 

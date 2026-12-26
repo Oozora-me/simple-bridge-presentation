@@ -112,7 +112,7 @@ function cardOf (direction: Direction): { type: BridgeCardType; value: BridgeCar
   padding: calc(12px * var(--f)) calc(14px * var(--f));
   border-radius: 12px;
   border: 1px solid rgba(232, 196, 120, 0.36);
-  background: linear-gradient(180deg, rgba(8, 36, 27, 0.86) 0%, rgba(5, 26, 19, 0.92) 100%);
+  background: linear-gradient(180deg, var(--felt-panel-1) 0%, var(--felt-panel-2) 100%);
   box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.6);
   color: #f7f1e0;
   text-align: center;
