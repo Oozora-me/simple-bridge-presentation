@@ -1,5 +1,5 @@
 {
-  "name": "bridge-presentation",
+  "name": "simple-bridge-presentation",
   "private": true,
   "version": "0.1.0",
   "author": "oozora",
@@ -13,6 +13,7 @@
   "dependencies": {
     "@primeuix/themes": "^1.2.2",
     "@vueuse/core": "^13.6.0",
+    "bridge-dds": "^1.4.0",
     "lodash-es": "^4.17.21",
     "primeicons": "^7.0.0",
     "primevue": "^4.3.6",

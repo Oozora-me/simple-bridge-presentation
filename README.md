@@ -1,64 +1,19 @@
-Example plain HTML site using GitLab Pages.
+# 桥牌叫牌演示（simple-bridge-presentation）
 
-Learn more about GitLab Pages at https://pages.gitlab.io and the official
-documentation https://docs.gitlab.com/ce/user/project/pages/.
+一个面向讲解 / 投屏场景的轻量桥牌叫牌演示页面：四家手牌、叫牌记录、合法叫品提示，按真实桥牌叫牌流程推进。
 
----
+## 功能
 
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+- **叫牌流程**：从发牌者开始按顺时针轮转；叫品必须高于当前最高定约；支持 Pass / X（加倍）/ XX（再加倍）；三家连续不叫后结束，自动显示定约与庄家。
+- **手牌编辑**：「发新牌」随机发 52 张；每家可点击 `+` 手动补牌、点击牌张移除、`×` 清空；实时显示 HCP 与牌型。
+- **演示辅助**：当前轮次高亮、撤销（⌘/Ctrl+Z）、重设叫牌、切换发牌者、背景色、全屏；快捷键 `P` 不叫、`X` 加倍、`D` 发新牌。
 
-- [GitLab CI](#gitlab-ci)
-- [GitLab User or Group Pages](#gitlab-user-or-group-pages)
-- [Did you fork this project?](#did-you-fork-this-project)
-- [Troubleshooting](#troubleshooting)
+## 开发
 
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
-## GitLab CI
-
-This project's static Pages are built by [GitLab CI][ci], following the steps
-defined in [`.gitlab-ci.yml`](.gitlab-ci.yml):
-
-```
-image: busybox
-
-pages:
-  stage: deploy
-  script:
-  - echo 'Nothing to do...'
-  artifacts:
-    paths:
-    - public
-    expire_in: 1 day
-  rules:
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
+```bash
+npm install
+npm run dev      # 本地开发
+npm run build    # 类型检查 + 构建到 dist/
 ```
 
-The above example expects to put all your HTML files in the `public/` directory.
-
-## GitLab User or Group Pages
-
-To use this project as your user/group website, you will need one additional
-step: just rename your project to `namespace.gitlab.io`, where `namespace` is
-your `username` or `groupname`. This can be done by navigating to your
-project's **Settings**.
-
-Read more about [user/group Pages][userpages] and [project Pages][projpages].
-
-## Did you fork this project?
-
-If you forked this project for your own use, please go to your project's
-**Settings** and remove the forking relationship, which won't be necessary
-unless you want to contribute back to the upstream project.
-
-## Troubleshooting
-
-1. CSS is missing! That means that you have wrongly set up the CSS URL in your
-   HTML files. Have a look at the [index.html] for an example.
-
-[ci]: https://about.gitlab.com/gitlab-ci/
-[index.html]: https://gitlab.com/pages/plain-html/blob/master/public/index.html
-[userpages]: https://docs.gitlab.com/ce/user/project/pages/introduction.html#user-or-group-pages
-[projpages]: https://docs.gitlab.com/ce/user/project/pages/introduction.html#project-pages
+部署通过 `.gitlab-ci.yml` 发布 `dist/` 到 GitLab Pages。
