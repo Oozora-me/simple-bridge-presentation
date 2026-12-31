@@ -5,7 +5,10 @@
         <span class="toolbar__mark">♠</span>
         <div>
           <h1>桥牌叫牌与出牌演示</h1>
-          <span class="toolbar__subtitle">Bridge Bidding &amp; Play Presentation</span>
+          <span class="toolbar__subtitle">
+            Bridge Bidding &amp; Play Presentation
+            <a class="toolbar__beian" href="https://beian.miit.gov.cn/" target="_blank" rel="noreferrer" data-beian>皖ICP备2025094591号-2</a>
+          </span>
         </div>
       </div>
 
@@ -326,6 +329,18 @@ onUnmounted(() => {
     font-size: 10px;
     color: var(--muted);
     letter-spacing: 0.02em;
+  }
+
+  &__beian {
+    margin-left: 6px;
+    color: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover {
+      color: var(--gold);
+      text-decoration: underline;
+    }
   }
 
   &__actions {
